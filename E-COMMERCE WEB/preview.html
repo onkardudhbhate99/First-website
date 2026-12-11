@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>OMIIZ2CX — Premium Digital Products & Software Services (Live Preview)</title>
+  
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    (function() {
+      const theme = localStorage.getItem('omiiz_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ==========================================
+       7-DAY LOOPING DISCOUNT OFFER & TIMELINE BANNER
+       ========================================== -->
+  <div class="offer-loop-banner">
+    <div class="container-xl d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="offer-badge-pulse">
+          <i class="fas fa-fire"></i> 40% OFF
+        </span>
+        <span class="font-weight-bold">
+          ⚡ Mega Software Sale: Get flat 40% OFF with code <code class="text-warning bg-black bg-opacity-40 px-2 py-1 rounded">SUPER40</code>!
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="small opacity-80 d-none d-md-inline">Offer resets in (7-Day Loop):</div>
+        <div class="countdown-box-mini">
+          <span class="countdown-unit" id="offerDays">06</span><span class="opacity-60">:</span>
+          <span class="countdown-unit" id="offerHours">23</span><span class="opacity-60">:</span>
+          <span class="countdown-unit" id="offerMins">59</span><span class="opacity-60">:</span>
+          <span class="countdown-unit" id="offerSecs">59</span>
+        </div>
+      </div>
+    </div>
+    <div class="offer-timeline-wrap">
+      <div class="offer-timeline-bar" id="offerTimelineBar" style="width: 80%;"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MOBILE TOP APPBAR (NATIVE MOBILE EXPERIENCE)
+       ========================================== -->
+  <header class="mobile-appbar">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-link p-1 text-primary" type="button" data-mdb-toggle="offcanvas" data-mdb-target="#mobileDrawer">
+        <i class="fas fa-bars fs-5"></i>
+      </button>
+      <a href="#" class="appbar-brand">
+        <img src="assets/images/logo.svg" alt="OMIIZ2CX" style="height: 32px;">
+      </a>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <!-- Currency Switcher Mobile -->
+      <div class="dropdown">
+        <button class="btn btn-sm currency-select-btn" type="button" data-mdb-toggle="dropdown" aria-expanded="false" title="Switch Currency">
+          <span class="active-currency-label">₹</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3">
+          <li><a class="dropdown-item py-1 small currency-select-item" href="#" data-currency="INR">🇮🇳 INR (₹) - Rupee</a></li>
+          <li><a class="dropdown-item py-1 small currency-select-item" href="#" data-currency="USD">🇺🇸 USD ($) - Dollar</a></li>
+          <li><a class="dropdown-item py-1 small currency-select-item" href="#" data-currency="EUR">🇪🇺 EUR (€) - Euro</a></li>
+          <li><a class="dropdown-item py-1 small currency-select-item" href="#" data-currency="GBP">🇬🇧 GBP (£) - Pound</a></li>
+          <li><a class="dropdown-item py-1 small currency-select-item" href="#" data-currency="AED">🇦🇪 AED - Dirham</a></li>
+        </ul>
+      </div>
+
+      <!-- Small Theme Toggle Pill -->
+      <button class="theme-pill-btn btn-sm" style="padding: 0.25rem 0.55rem;" title="Toggle Dark/Light Mode">
+        <i class="fas fa-moon"></i>
+      </button>
+
+      <!-- Cart Button on Mobile -->
+      <button class="btn btn-sm btn-link p-2 text-secondary position-relative" data-mdb-toggle="modal" data-mdb-target="#cartModal">
+        <i class="fas fa-shopping-bag fs-5"></i>
+        <span class="cart-badge-count mobile-nav-badge" style="top: 2px; right: 2px;">2</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       DESKTOP TOP NAVBAR (PROFESSIONAL DESKTOP)
+       ========================================== -->
+  <nav class="desktop-navbar navbar navbar-expand-lg">
+    <div class="container-xl">
+      <a class="navbar-brand me-4" href="#">
+        <img src="assets/images/logo.svg" alt="OMIIZ2CX">
+      </a>
+
+      <!-- Desktop Search Bar -->
+      <div class="search-input-group me-auto">
+        <i class="fas fa-search text-muted"></i>
+        <input type="text" id="liveSearchInput" placeholder="Search templates, trading bots, apps, APIs..." oninput="filterProducts(this.value)">
+      </div>
+
+      <!-- Nav Links -->
+      <ul class="navbar-nav align-items-center gap-1 ms-3">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products-section">Catalog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#subscriptions-section">Subscriptions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#software-services">Software Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq-section">FAQ</a></li>
+      </ul>
+
+      <!-- Right Controls -->
+      <div class="d-flex align-items-center gap-2 ms-4">
+        <!-- Currency Switcher Desktop -->
+        <div class="dropdown">
+          <button class="currency-select-btn" type="button" id="currDropdown" data-mdb-toggle="dropdown" aria-expanded="false" title="Switch Currency">
+            <span class="active-currency-label">₹</span>
+            <span class="active-currency-code small">INR</span>
+            <i class="fas fa-chevron-down ms-1" style="font-size: 0.65rem;"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4" aria-labelledby="currDropdown">
+            <li><a class="dropdown-item py-2 currency-select-item" href="#" data-currency="INR">🇮🇳 INR (₹) - Indian Rupee (Rs)</a></li>
+            <li><a class="dropdown-item py-2 currency-select-item" href="#" data-currency="USD">🇺🇸 USD ($) - US Dollar</a></li>
+            <li><a class="dropdown-item py-2 currency-select-item" href="#" data-currency="EUR">🇪🇺 EUR (€) - Euro</a></li>
+            <li><a class="dropdown-item py-2 currency-select-item" href="#" data-currency="GBP">🇬🇧 GBP (£) - British Pound</a></li>
+            <li><a class="dropdown-item py-2 currency-select-item" href="#" data-currency="AED">🇦🇪 AED (د.إ) - UAE Dirham</a></li>
+          </ul>
+        </div>
+
+        <!-- Small Theme Toggle Pill -->
+        <button class="theme-pill-btn" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+          <span class="theme-label small d-none d-xxl-inline">Theme</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="btn-sm-compact btn-material-outline position-relative px-3 py-2" data-mdb-toggle="modal" data-mdb-target="#cartModal">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="d-none d-xl-inline">Cart</span>
+          <span class="cart-badge-count badge rounded-pill bg-danger ms-1">2</span>
+        </button>
+
+        <!-- Sign In Button -->
+        <button class="btn-sm-compact btn-material-primary px-3 py-2" data-mdb-toggle="modal" data-mdb-target="#authModal">
+          Sign In
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileDrawer">
+    <div class="offcanvas-header border-bottom">
+      <img src="assets/images/logo.svg" alt="OMIIZ2CX" style="height: 36px;">
+      <button type="button" class="btn-close text-reset" data-mdb-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="list-group list-group-flush mb-4">
+        <a href="#" class="list-group-item list-group-item-action py-3 border-0 rounded-3 mb-1 active"><i class="fas fa-home me-3 text-primary"></i> Home</a>
+        <a href="#products-section" class="list-group-item list-group-item-action py-3 border-0 rounded-3 mb-1"><i class="fas fa-th-large me-3 text-primary"></i> Digital Catalog</a>
+        <a href="#subscriptions-section" class="list-group-item list-group-item-action py-3 border-0 rounded-3 mb-1"><i class="fas fa-crown me-3 text-warning"></i> Membership Subscriptions</a>
+        <a href="#cartModal" data-mdb-toggle="modal" class="list-group-item list-group-item-action py-3 border-0 rounded-3 mb-1"><i class="fas fa-shopping-bag me-3 text-primary"></i> Cart (2 items)</a>
+        <a href="#faq-section" class="list-group-item list-group-item-action py-3 border-0 rounded-3 mb-1"><i class="fas fa-question-circle me-3 text-primary"></i> FAQ &amp; Licensing</a>
+      </div>
+      <div class="d-grid gap-2">
+        <button class="btn btn-material btn-material-primary" data-mdb-toggle="modal" data-mdb-target="#authModal">Sign In / Register</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrapper">
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero-section">
+      <div class="container-xl">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 text-center text-lg-start">
+            <div class="hero-pill">
+              <i class="fas fa-sparkles me-2"></i> World-Class Software &amp; Digital Assets
+            </div>
+            <h1 class="hero-title">
+              Engineered For Builders &amp; <span class="hero-gradient-text">High-Growth</span> Startups.
+            </h1>
+            <p class="hero-subtitle mx-auto mx-lg-0">
+              Access production-ready algorithmic trading bots, React Native crypto wallets, CRM portals, Flutter instant delivery apps, and 3D icons. All with lifetime commercial licenses.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+              <a href="#products-section" class="btn btn-material btn-material-primary btn-sm-compact px-4 py-3">
+                <i class="fas fa-compass"></i> Explore Catalog
+              </a>
+              <a href="#subscriptions-section" class="btn btn-material btn-material-outline btn-sm-compact px-4 py-3">
+                <i class="fas fa-crown text-warning"></i> View Subscriptions (₹199 - ₹5,999)
+              </a>
+            </div>
+
+            <div class="hero-stats-box justify-content-center justify-content-lg-start">
+              <div class="hero-stat-item">
+                <h4>12,400+</h4>
+                <p>Developers &amp; Agencies</p>
+              </div>
+              <div class="hero-stat-item">
+                <h4>100%</h4>
+                <p>Verified Source Code</p>
+              </div>
+              <div class="hero-stat-item">
+                <h4>24/7</h4>
+                <p>Token Download Delivery</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 text-center">
+            <div class="position-relative">
+              <img src="assets/images/products/nexus-admin.svg" alt="Nexus Dashboard" class="img-fluid rounded-4 shadow-xl" style="transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);">
+              <div class="card-material position-absolute bottom-0 start-0 p-3 shadow-lg d-none d-md-flex align-items-center gap-3" style="transform: translateY(20px) translateX(-15px); border-radius: 16px;">
+                <div class="rounded-circle bg-success bg-opacity-10 text-success p-3">
+                  <i class="fas fa-shield-alt fs-4"></i>
+                </div>
+                <div class="text-start">
+                  <strong class="d-block text-primary font-weight-bold">Commercial License</strong>
+                  <small class="text-secondary">Unlimited client &amp; personal projects</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SOFTWARE SERVICES MARQUEE & TAGS
+         ========================================== -->
+    <div class="py-3 border-top border-bottom" id="software-services" style="background: var(--bg-surface); border-color: var(--border-color) !important;">
+      <div class="container-xl d-flex align-items-center gap-2 overflow-auto text-nowrap py-1">
+        <span class="small font-weight-bold text-muted text-uppercase me-2"><i class="fas fa-layer-group text-primary me-1"></i> Software Services:</span>
+        <button class="software-service-pill" onclick="filterCategory('trading')"><i class="fas fa-robot text-info"></i> Algorithmic Trading Bots</button>
+        <button class="software-service-pill" onclick="filterCategory('crm')"><i class="fas fa-users-cog text-primary"></i> CRM &amp; ERP Automation</button>
+        <button class="software-service-pill" onclick="filterCategory('mobile')"><i class="fas fa-mobile-screen-button text-danger"></i> Flutter 3 Mobile Apps</button>
+        <button class="software-service-pill" onclick="filterCategory('devops')"><i class="fas fa-cloud text-success"></i> Kubernetes DevOps Scripts</button>
+        <button class="software-service-pill" onclick="filterCategory('admin')"><i class="fas fa-chart-pie text-warning"></i> Admin Dashboards</button>
+        <button class="software-service-pill" onclick="filterCategory('auth')"><i class="fas fa-key text-secondary"></i> MicroAuth SSO Services</button>
+        <button class="software-service-pill" onclick="filterCategory('icons')"><i class="fas fa-palette text-purple"></i> 3D Vector Icons</button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SUBSCRIPTION PLANS (Rs 199 to Rs 5999)
+         ========================================== -->
+    <section class="pricing-section py-5" id="subscriptions-section">
+      <div class="container-xl">
+        <div class="text-center max-w-700 mx-auto mb-4">
+          <div class="hero-pill mb-2">
+            <i class="fas fa-crown text-warning me-1"></i> Developer Memberships
+          </div>
+          <h2 class="font-weight-bold display-6 mb-2">Flexible Subscription Passes</h2>
+          <p class="text-secondary">
+            Get unlimited access to all digital source code kits, trading bots, UI systems, and cloud repositories.
+          </p>
+
+          <!-- Billing Period Toggle (Weekly / Monthly / Yearly) -->
+          <div class="pricing-toggle-wrap mt-3">
+            <button type="button" class="pricing-toggle-btn" data-period="weekly">
+              Weekly
+            </button>
+            <button type="button" class="pricing-toggle-btn active" data-period="monthly">
+              Monthly
+            </button>
+            <button type="button" class="pricing-toggle-btn" data-period="yearly">
+              Yearly <span class="badge bg-danger rounded-pill ms-1" style="font-size: 0.65rem;">SAVE 40%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch justify-content-center">
+          <!-- Tier 1: Starter Pass -->
+          <div class="col-lg-4 col-md-6">
+            <div class="pricing-card">
+              <h4 class="font-weight-bold mb-1">Starter Pass</h4>
+              <p class="text-secondary small mb-3">Ideal for solo freelance developers &amp; learners.</p>
+
+              <div class="pricing-price-box">
+                <span class="pricing-amount sub-price-starter" data-base-price="499">₹499</span>
+                <span class="pricing-period sub-period-label">/ month</span>
+              </div>
+              <small class="text-muted d-block mb-3">Weekly option from <strong data-base-price="199">₹199</strong></small>
+
+              <ul class="pricing-features-list">
+                <li><i class="fas fa-check-circle"></i> Download 5 Full Source Code Packages</li>
+                <li><i class="fas fa-check-circle"></i> Standard Commercial Developer License</li>
+                <li><i class="fas fa-check-circle"></i> Standard Community Support</li>
+                <li><i class="fas fa-check-circle"></i> Complete Figma &amp; SCSS files</li>
+                <li class="opacity-50"><i class="fas fa-times-circle text-muted"></i> Private Trading Bot Algorithm Access</li>
+              </ul>
+
+              <button class="btn btn-material btn-material-outline w-100 py-3 mt-auto" onclick="subscribePlan('Starter Pass')">
+                Choose Starter Pass
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier 2: Pro Developer (Recommended) -->
+          <div class="col-lg-4 col-md-6">
+            <div class="pricing-card featured-tier">
+              <span class="pricing-popular-badge"><i class="fas fa-fire me-1"></i> MOST POPULAR</span>
+              <h4 class="font-weight-bold mb-1 text-primary">Pro Developer</h4>
+              <p class="text-secondary small mb-3">Best for SaaS founders &amp; growing digital agencies.</p>
+
+              <div class="pricing-price-box">
+                <span class="pricing-amount sub-price-pro text-primary" data-base-price="999">₹999</span>
+                <span class="pricing-period sub-period-label">/ month</span>
+              </div>
+              <small class="text-muted d-block mb-3">Weekly option from <strong data-base-price="399">₹399</strong></small>
+
+              <ul class="pricing-features-list">
+                <li><i class="fas fa-check-circle text-primary"></i> <strong>Unlimited</strong> Digital Downloads</li>
+                <li><i class="fas fa-check-circle text-primary"></i> Extended Commercial &amp; Client License</li>
+                <li><i class="fas fa-check-circle text-primary"></i> Access to Algorithmic Trading Bots</li>
+                <li><i class="fas fa-check-circle text-primary"></i> Flutter 3 Mobile App Source Codes</li>
+                <li><i class="fas fa-check-circle text-primary"></i> Priority 24/7 Creator Technical Support</li>
+              </ul>
+
+              <button class="btn btn-material btn-material-primary w-100 py-3 shadow-lg mt-auto" onclick="subscribePlan('Pro Developer Plan')">
+                <i class="fas fa-bolt me-2"></i> Join Pro Developer
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier 3: All-Access Enterprise -->
+          <div class="col-lg-4 col-md-6">
+            <div class="pricing-card">
+              <h4 class="font-weight-bold mb-1">Enterprise VIP</h4>
+              <p class="text-secondary small mb-3">Full software catalog + private GitHub repo access.</p>
+
+              <div class="pricing-price-box">
+                <span class="pricing-amount sub-price-enterprise" data-base-price="1799">₹1,799</span>
+                <span class="pricing-period sub-period-label">/ month</span>
+              </div>
+              <small class="text-muted d-block mb-3">Yearly plan capped at <strong data-base-price="5999">₹5,999 / year</strong></small>
+
+              <ul class="pricing-features-list">
+                <li><i class="fas fa-check-circle"></i> <strong>Complete Catalog Access</strong></li>
+                <li><i class="fas fa-check-circle"></i> Multi-Seat Agency License (10 seats)</li>
+                <li><i class="fas fa-check-circle"></i> Kubernetes &amp; Terraform Cloud DevOps</li>
+                <li><i class="fas fa-check-circle"></i> MicroAuth SSO &amp; CRM Source Repos</li>
+                <li><i class="fas fa-check-circle"></i> 1-on-1 Dedicated Technical Architecture Call</li>
+              </ul>
+
+              <button class="btn btn-material btn-material-outline w-100 py-3 mt-auto" onclick="subscribePlan('Enterprise VIP')">
+                Choose Enterprise All-Access
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PRODUCT CATALOG GRID (12 PRODUCTS: Rs 199 to Rs 5999)
+         ========================================== -->
+    <section class="py-5" id="products-section" style="background: var(--bg-surface-elevated);">
+      <div class="container-xl">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+          <div>
+            <h6 class="text-primary text-uppercase font-weight-bold mb-1" style="letter-spacing: 1px; font-size: 0.8rem;">Catalog</h6>
+            <h2 class="font-weight-bold mb-0">Software Services &amp; Digital Assets</h2>
+          </div>
+          <button class="btn btn-sm btn-outline-secondary" onclick="resetFilters()">Show All (12 Products)</button>
+        </div>
+
+        <div class="row g-4" id="productsContainer">
+          <!-- 1. FinBot Trading Bot (Top range: Rs 5,999 / Rs 3,999) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="trading" data-title="finbot algorithmic crypto stock trading bot">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <span class="product-card-badge bg-danger text-white">High Demand</span>
+                <img src="assets/images/products/cloudflow-backend.svg" alt="FinBot">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Trading Software</span>
+                <h3 class="product-title">FinBot Algorithmic Trading Bot</h3>
+                <p class="product-desc">Automated quantitative trading engine with Binance &amp; Zerodha Kite API integrations.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="3999">₹3,999</span>
+                    <span class="product-price-original" data-base-price="5999">₹5,999</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('FinBot Quantitative Trading Engine', 3999)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. QuickCart Flutter App (Rs 4,499 / Rs 2,899) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="mobile" data-title="quickcart flutter 3 hyperlocal grocery delivery app">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <span class="product-card-badge bg-primary text-white">Full Stack</span>
+                <img src="assets/images/products/cryptovault-rn.svg" alt="QuickCart">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Mobile App Code</span>
+                <h3 class="product-title">QuickCart Flutter 3 Delivery App</h3>
+                <p class="product-desc">Blinkit &amp; Zepto clone source code with Customer App, Delivery Rider App &amp; Admin Panel.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="2899">₹2,899</span>
+                    <span class="product-price-original" data-base-price="4499">₹4,499</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('QuickCart Flutter 3 Delivery App', 2899)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Nexus Admin Dashboard (Rs 3,499 / Rs 2,499) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="admin" data-title="nexus admin dashboard ui kit">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <span class="product-card-badge bg-primary text-white">Featured</span>
+                <img src="assets/images/products/nexus-admin.svg" alt="Nexus Admin">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Admin Dashboards</span>
+                <h3 class="product-title">Nexus Admin Dashboard UI Kit</h3>
+                <p class="product-desc">Ultimate Material Design Bootstrap 5 &amp; Figma dashboard with 40+ charts &amp; tables.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="2499">₹2,499</span>
+                    <span class="product-price-original" data-base-price="3499">₹3,499</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('Nexus Admin Dashboard UI Kit', 2499)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. OmniCRM Sales Suite (Rs 3,499 / Rs 2,199) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="crm" data-title="omnicrm sales lead automation suite">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <span class="product-card-badge bg-info text-white">Enterprise</span>
+                <img src="assets/images/products/nexus-admin.svg" alt="OmniCRM">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">CRM Software</span>
+                <h3 class="product-title">OmniCRM Sales Automation Suite</h3>
+                <p class="product-desc">Complete customer relationship management portal with pipeline Kanban &amp; WhatsApp API.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="2199">₹2,199</span>
+                    <span class="product-price-original" data-base-price="3499">₹3,499</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('OmniCRM Sales Automation Suite', 2199)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. CryptoVault React Native (Rs 4,999 / Rs 2,999) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="mobile" data-title="cryptovault react native mobile app">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <span class="product-card-badge bg-primary text-white">Featured</span>
+                <img src="assets/images/products/cryptovault-rn.svg" alt="CryptoVault">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Mobile App Code</span>
+                <h3 class="product-title">CryptoVault React Native App</h3>
+                <p class="product-desc">Full iOS &amp; Android cryptocurrency wallet application source code with biometric login.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="2999">₹2,999</span>
+                    <span class="product-price-original" data-base-price="4999">₹4,999</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('CryptoVault React Native App', 2999)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Zenith E-Commerce Multi-Vendor (Rs 3,999 / Rs 1,999) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="admin" data-title="zenith ecommerce multi vendor kit">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <span class="product-card-badge bg-primary text-white">Popular</span>
+                <img src="assets/images/products/zenith-ecommerce.svg" alt="Zenith">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Admin Dashboards</span>
+                <h3 class="product-title">Zenith E-Commerce Multi-Vendor Kit</h3>
+                <p class="product-desc">Comprehensive eCommerce storefront, product catalog, cart &amp; checkout design system.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="1999">₹1,999</span>
+                    <span class="product-price-original" data-base-price="3999">₹3,999</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('Zenith E-Commerce Kit', 1999)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. DevCraft SaaS Template (Rs 1,999 / Rs 999) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="saas" data-title="devcraft saas landing page template">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <img src="assets/images/products/devcraft-saas.svg" alt="DevCraft">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">SaaS &amp; Web Themes</span>
+                <h3 class="product-title">DevCraft SaaS Landing Page</h3>
+                <p class="product-desc">High-conversion SaaS landing page with Vue 3, Tailwind CSS &amp; pricing calculator.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="999">₹999</span>
+                    <span class="product-price-original" data-base-price="1999">₹1,999</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('DevCraft SaaS Landing Page', 999)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. CloudFlow Backend Template (Rs 2,499 / Rs 1,499) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="backend" data-title="cloudflow microservices backend template">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <img src="assets/images/products/cloudflow-backend.svg" alt="CloudFlow">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Backend &amp; APIs</span>
+                <h3 class="product-title">CloudFlow Microservices Backend</h3>
+                <p class="product-desc">Production-ready REST &amp; GraphQL API architecture with Docker, JWT Auth, and Swagger.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="1499">₹1,499</span>
+                    <span class="product-price-original" data-base-price="2499">₹2,499</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('CloudFlow Microservices Backend', 1499)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. DevOps Kubernetes Scripts (Rs 1,499 / Rs 799) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="devops" data-title="devops cloud kubernetes cicd pipelines">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <img src="assets/images/products/cloudflow-backend.svg" alt="DevOps">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">DevOps &amp; Cloud</span>
+                <h3 class="product-title">DevOps Kubernetes &amp; CI/CD</h3>
+                <p class="product-desc">Production Terraform, Helm charts, Dockerfiles, and GitHub Actions automation scripts.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="799">₹799</span>
+                    <span class="product-price-original" data-base-price="1499">₹1,499</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('DevOps Kubernetes Scripts', 799)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. HyperIcons 3D Pack (Rs 999 / Rs 499) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="icons" data-title="hypericons 3d vector icon pack">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <img src="assets/images/products/hypericons.svg" alt="HyperIcons">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">UI/UX Kits &amp; Icons</span>
+                <h3 class="product-title">HyperIcons 3D &amp; Vector Pack</h3>
+                <p class="product-desc">3,200+ High-definition 3D icons, SVGs, and Figma components for apps &amp; websites.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="499">₹499</span>
+                    <span class="product-price-original" data-base-price="999">₹999</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('HyperIcons 3D & Vector Pack', 499)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. MicroAuth SSO Microservice (Rs 799 / Rs 399) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="auth" data-title="microauth jwt oauth2 sso microservice">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <img src="assets/images/products/cloudflow-backend.svg" alt="MicroAuth">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Security &amp; Auth</span>
+                <h3 class="product-title">MicroAuth JWT &amp; SSO Service</h3>
+                <p class="product-desc">Modular authentication service with 2FA, OTP, magic links, and Redis session stores.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="399">₹399</span>
+                    <span class="product-price-original" data-base-price="799">₹799</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('MicroAuth JWT & SSO Service', 399)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. Starter UI Icons (Low range: Rs 399 / Rs 199) -->
+          <div class="col-lg-4 col-md-6 col-12 prod-card-wrapper" data-category="icons" data-title="starter ui icons boilerplate pack">
+            <div class="card-material product-card">
+              <div class="product-card-thumb">
+                <span class="product-card-badge bg-success text-white">Starter</span>
+                <img src="assets/images/products/hypericons.svg" alt="Starter UI">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-pill">Starter Kits</span>
+                <h3 class="product-title">Starter UI Icons &amp; Boilerplate</h3>
+                <p class="product-desc">Essential starter kit with 500+ vector icons, buttons, cards, and modal components.</p>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current" data-base-price="199">₹199</span>
+                    <span class="product-price-original" data-base-price="399">₹399</span>
+                  </div>
+                  <button class="btn btn-sm btn-material-primary px-3" onclick="openCheckoutDemo('Starter UI Icons & Boilerplate', 199)">
+                    <i class="fas fa-cart-plus me-1"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FAQ SECTION
+         ========================================== -->
+    <section class="py-5" id="faq-section">
+      <div class="container-xl">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <h6 class="text-primary text-uppercase font-weight-bold" style="letter-spacing: 1px;">Got Questions?</h6>
+            <h2 class="font-weight-bold mb-3">Frequently Asked Questions</h2>
+            <p class="text-secondary mb-4">
+              Instant digital tokens, lifetime updates, and commercial client licenses on all software services.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="accordion accordion-flush" id="faqAccordion">
+              <div class="accordion-item card-material mb-3 border-0 rounded-4 overflow-hidden">
+                <h2 class="accordion-header">
+                  <button class="accordion-button font-weight-bold" type="button" data-mdb-toggle="collapse" data-mdb-target="#f1" style="background: transparent; color: var(--text-primary);">
+                    How do I download my purchased products?
+                  </button>
+                </h2>
+                <div id="f1" class="accordion-collapse collapse show">
+                  <div class="accordion-body text-secondary pt-0">
+                    Immediately after payment, you receive token-signed download links on your confirmation screen and in your user dashboard.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item card-material mb-3 border-0 rounded-4 overflow-hidden">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed font-weight-bold" type="button" data-mdb-toggle="collapse" data-mdb-target="#f2" style="background: transparent; color: var(--text-primary);">
+                    Can I use the code in commercial client projects?
+                  </button>
+                </h2>
+                <div id="f2" class="accordion-collapse collapse">
+                  <div class="accordion-body text-secondary pt-0">
+                    Yes! All products on OMIIZ2CX include a commercial developer license allowing unlimited client and personal use.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       MOBILE BOTTOM NAVIGATION (4 NATIVE TABS)
+       ========================================== -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-bottom-nav-inner">
+      <a href="#" class="mobile-nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="#products-section" class="mobile-nav-item">
+        <i class="fas fa-cube"></i>
+        <span>Products</span>
+      </a>
+      <a href="#cartModal" data-mdb-toggle="modal" class="mobile-nav-item">
+        <i class="fas fa-shopping-bag"></i>
+        <span>Cart</span>
+        <span class="cart-badge-count mobile-nav-badge">2</span>
+      </a>
+      <a href="#authModal" data-mdb-toggle="modal" class="mobile-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Cart Modal -->
+  <div class="modal fade" id="cartModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-xl rounded-4">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title font-weight-bold"><i class="fas fa-shopping-bag text-primary me-2"></i> Shopping Cart (2 items)</h5>
+          <button type="button" class="btn-close" data-mdb-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <img src="assets/images/products/nexus-admin.svg" class="rounded-2" style="width: 50px; height: 35px; object-fit: cover;">
+              <div>
+                <strong class="d-block small">Nexus Admin Dashboard</strong>
+                <span class="text-muted small">Bootstrap 5 &amp; Figma</span>
+              </div>
+            </div>
+            <strong data-base-price="2499">₹2,499</strong>
+          </div>
+          <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <img src="assets/images/products/cloudflow-backend.svg" class="rounded-2" style="width: 50px; height: 35px; object-fit: cover;">
+              <div>
+                <strong class="d-block small">FinBot Trading Bot</strong>
+                <span class="text-muted small">Python Quantitative Algo</span>
+              </div>
+            </div>
+            <strong data-base-price="3999">₹3,999</strong>
+          </div>
+          <div class="d-flex justify-content-between pt-3 fs-5 font-weight-bold">
+            <span>Total:</span>
+            <span class="text-primary" data-base-price="6498">₹6,498</span>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-material btn-material-primary w-100 py-3" onclick="openCheckoutDemo('Cart Checkout', 6498)">
+            <i class="fas fa-lock me-2"></i> Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-xl rounded-4">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title font-weight-bold">Sign In to OMIIZ2CX</h5>
+          <button type="button" class="btn-close" data-mdb-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="p-3 bg-light rounded-3 mb-3 border small">
+            <strong>Pre-configured Accounts:</strong><br>
+            👑 Super Admin: <code>admin@omiiz2cx.com</code> / <code>Admin@12345</code><br>
+            🛍️ Demo User: <code>user@omiiz2cx.com</code> / <code>User@12345</code>
+          </div>
+          <div class="mb-3">
+            <label class="form-material-label">Email</label>
+            <input type="email" class="form-control form-control-material" value="user@omiiz2cx.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-material-label">Password</label>
+            <input type="password" class="form-control form-control-material" value="••••••••">
+          </div>
+          <button type="button" class="btn btn-material btn-material-primary w-100 py-2" data-mdb-dismiss="modal" onclick="showToast('Signed in successfully as Alex Johnson!', 'success')">
+            Sign In Demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container-custom"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function filterCategory(cat) {
+      document.querySelectorAll('.prod-card-wrapper').forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-category') === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+    }
+    function resetFilters() {
+      document.querySelectorAll('.prod-card-wrapper').forEach(c => c.style.display = 'block');
+    }
+    function filterProducts(query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll('.prod-card-wrapper').forEach(card => {
+        const title = card.getAttribute('data-title') || '';
+        if (!q || title.includes(q)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+    function openCheckoutDemo(title, priceInr) {
+      const formatted = formatDynamicPrice(priceInr);
+      showToast(`Selected "${title}" (${formatted}) — Proceeding to checkout!`, 'success');
+    }
+    function subscribePlan(planName) {
+      showToast(`Subscribed to ${planName} (${currentBillingPeriod.toUpperCase()} plan) successfully!`, 'success');
+    }
+  </script>
+</body>
+</html>

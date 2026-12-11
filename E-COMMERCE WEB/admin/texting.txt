@@ -1,0 +1,2 @@
+a = "onkar"
+print = "a"
